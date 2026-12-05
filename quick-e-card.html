@@ -3,171 +3,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick-E-Card - Mythcardmagic</title>
+    <title>Quick-E-Card - MythCardMagic</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* ——— Base Variables ——— */
+        :root {
+            --bg: #0a192f;
+            --bg-light: #112240;
+            --text: #ccd6f6;
+            --text-muted: #8892b0;
+            --accent: #64ffda;
+            --border: #233554;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Roboto', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
             line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
         }
-        header {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1a73e8;
+
+        a {
             text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
         }
-        .nav-links {
-            display: flex;
-            gap: 2rem;
+
+        ul {
             list-style: none;
         }
-        .nav-links a {
-            text-decoration: none;
-            color: #5f6368;
-            transition: color 0.3s;
+
+        /* ——— Sidebar ——— */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 260px;
+            background: var(--bg-light);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
         }
-        .nav-links a:hover, .nav-links a.active {
-            color: #1a73e8;
+
+        .sidebar-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 3rem;
         }
+
+        .sidebar-nav ul {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            transition: color 0.2s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            color: var(--accent);
+        }
+
+        /* ——— Main Content ——— */
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        /* ——— Hero ——— */
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            padding: 6rem 2rem 4rem;
             text-align: center;
-            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
         }
-        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
-        .hero p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem; opacity: 0.95; }
-        .cta-buttons {
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
         }
+
         .btn {
-            padding: 0.8rem 2rem;
+            display: inline-block;
+            padding: 0.85rem 1.8rem;
             border-radius: 4px;
-            text-decoration: none;
+            font-size: 0.95rem;
             font-weight: 500;
-            transition: all 0.3s;
+            transition: all 0.2s;
         }
-        .btn-primary { background: white; color: #667eea; }
-        .btn-primary:hover { background: #f8f9fa; transform: translateY(-2px); }
-        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
-        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+        .btn-primary {
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: rgba(100, 255, 218, 0.1);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--text-muted);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text);
+        }
+
+        /* ——— Content ——— */
         .container {
-            max-width: 1000px;
-            margin: 3rem auto;
+            max-width: 1200px;
+            margin: 0 auto 6rem;
             padding: 0 2rem;
         }
-        .feature {
+
+        .section-heading {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: var(--text);
             display: flex;
             align-items: center;
-            gap: 3rem;
-            margin-bottom: 4rem;
         }
-        .feature:nth-child(even) { flex-direction: row-reverse; }
-        .feature-text h2 { color: #202124; font-size: 1.6rem; margin-bottom: 1rem; }
-        .feature-text p { color: #5f6368; font-size: 1.05rem; line-height: 1.8; }
-        .faq-item {
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
+
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            margin-left: 1.5rem;
+        }
+
+        /* =============================================
+           ✅ ICONS OUTSIDE THE BLUE BOX ✅
+           ============================================= */
+        .feature-wrapper {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
             margin-bottom: 1.5rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
-        .faq-item h3 { color: #202124; margin-bottom: 0.8rem; }
-        .faq-item p { color: #5f6368; line-height: 1.7; }
+
+        /* ——— Reusable Image Styles ——— */
+        .img-standard {
+            width: 200px;
+            height: 400px;
+            vertical-align: middle;
+            margin-right: 12px;
+            border-radius: 10px;
+            object-fit: cover; /* keeps proportions nicely */
+        }
+
+        .img-page-icon {
+            width: 120px;
+            height: 120px;
+            vertical-align: middle;
+            margin-right: 12px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-top: 1.8rem; /* Aligns icon nicely with top of blue box */
+        }
+
+        .feature {
+            background: var(--bg-light);
+            padding: 1.8rem;
+            border-radius: 6px;
+            flex: 1;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .feature:hover {
+            border-color: var(--border);
+        }
+
+        .feature h3 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .feature p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        /* ============================================= */
+
+        /* ——— FAQ ——— */
+        .faq-item {
+            background: var(--bg-light);
+            padding: 1.8rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+        }
+
+        .faq-item h3 {
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ——— Footer ——— */
         footer {
-            background-color: #202124;
-            color: #9aa0a6;
-            text-align: center;
+            border-top: 1px solid var(--border);
             padding: 2rem;
-            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-left: 260px;
         }
-        footer a { color: #8ab4f8; text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
+
+        footer a {
+            color: var(--accent);
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ——— Responsive ——— */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .feature { flex-direction: column !important; text-align: center; }
-            .nav-links { gap: 1rem; }
+            .sidebar {
+                position: static;
+                width: 100%;
+                bottom: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            footer {
+                margin-left: 0;
+            }
+            /* Stack icon above box on mobile */
+            .feature-wrapper {
+                flex-direction: column;
+            }
+            .feature-icon {
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html" class="logo">Mythcardmagic</a>
-            <ul class="nav-links">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="index.html" class="sidebar-logo">MythCardMagic</a>
+        <nav class="sidebar-nav">
+            <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="quick-e-card.html" class="active">Quick-E-Card</a></li>
-                <li><a href="wriggle-on.html">Wriggle On</a></li>
+                <li><a href="quick-e-card-privacy.html">Privacy Policy</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.mythcardmagic.quickecard">Download now</a></li>
             </ul>
         </nav>
-    </header>
+    </div>
 
-    <section class="hero">
-        <h1>Quick-E-Card</h1>
-        <p>The fast modern way to show someone that you care</p>
-        <div class="cta-buttons">
-            <a href="#" class="btn btn-primary">Download App</a>
-            <a href="quick-e-card-privacy.html" class="btn btn-secondary">Privacy Policy</a>
-        </div>
-    </section>
+    <!-- Main Page Content -->
+    <div class="main-content">
+        <section class="hero">
+            <h1><img src="images/QEC_icon.png" alt="Quick-E-Card icon" class="img-page-icon">
+    Quick-E-Card</h1>
+            <p>Create stunning animated greeting cards, video postcards, and digital invitations</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">View on Google Play</a>
+                <a href="quick-e-card-privacy.html" class="btn btn-secondary">Privacy Policy</a>
+            </div>
+        </section>
 
-    <div class="container">
-        <div class="feature">
-            <div class="feature-text">
-                <h2>Quickly Create a Card</h2>
-                <p>Create a card in seconds and have it on its way to whomever you choose instantly.</p>
-            </div>
-        </div>
-        <div class="feature">
-            <div class="feature-text">
-                <h2>Add Your Personal Message</h2>
-                <p>Add a personal message — it becomes something meaningful, not just another message.</p>
-            </div>
-        </div>
-        <div class="feature">
-            <div class="feature-text">
-                <h2>Bring It to Life</h2>
-                <p>Your creation becomes a video — ready to send directly. No links, no external systems.</p>
-            </div>
-        </div>
+        <div class="container">
+            <h2 class="section-heading">The history of Quick-E-Card</h2>
 
-        <h2 style="margin: 3rem 0 1.5rem; color: #202124;">FAQ</h2>
-        <div class="faq-item">
-            <h3>How much does it cost?</h3>
-            <p>NOTHING! No cost, no subscription. The app includes ads while your video is being created.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Can anyone receive it?</h3>
-            <p>Yes — sent as a video. Recipients don't need the app. Share anywhere.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Device requirements?</h3>
-            <p>Recommended: 6GB RAM. May work on 4GB devices but not guaranteed.</p>
+            <div class="feature-wrapper">
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+                <div class="feature">
+                    <h3>Why was it created?</h3>
+                    <p>Having a brother in Australia made it very difficult to get greeting cards to him
+                         and his family on time. Even using big companies that print in Australia, the cards never arrived on time.
+                        This started to make me think about sending photos or videos to him instead of physical cards.
+                    With my interest in computing and my self drive to overcome any problem placed in front of me, I got to work researching 
+                the current market for E-Cards and found a unique gap in quick easy to use and send cards.
+                </p>
+            </div>
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+            </div>
+
+            <div class="feature-wrapper">
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+                <div class="feature">
+                    <h3>Learning code</h3>
+                    <p>Already understanding the basics of code, having already used HTML, C++, Java Script and VBA. 
+                        I utilised learning websites to enhance my skill set.
+                         I enrolled on several coding courses. The first one being ...Python.... , learning the basics of python code and its capabilities.
+                         I foudn that this type of code would not match the requirements I needed to create my app.
+                         I then enrolled in ...... Kotlin ...... , after finding out that this was the most up to date code for Android and would
+                          meet my requirements to create a working app.
+                    </p>
+                </div>
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+            </div>
+
+            <div class="feature-wrapper">
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+                <div class="feature">
+                    <h3>Bringing it to Life</h3>
+                    <p>after a gruelling 6 months of hard work, alongside my current job and my family life, I created the first itteration of the app.
+                        Alltough very basic I had a working idea and working prototype. The app had very limited fuunctions and created a GIF that the user could
+                        send via most communication platforms.
+                        The app only had one screen, making it cramped and not user friendly. I was happy with the progress, but not happy wiht the product.
+                        After several crashes and errors, I discoovered that creating a GIF was problomatic and creating a video to send would be easier, 
+                        so I set about learning how to code that into my app.
+                        The memory use of my app shot up and I had to find work arounds for limiting the amount of frames the app created to make the videos.
+                    </p>
+                </div>
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+            </div>
+            <div class="feature-wrapper">
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+                <div class="feature">
+                    <h3>The Upgrade</h3>
+                    <p>After the initial design, it was noted by my testing group that the app logo, Icon and colour scheme was not in
+                        fitting with the app feel, and it felt childish and not as proffessional as I had intended.
+                        I set about redesigning the logo, the layout and the colour scheme to make the app multi screened, more user friendly, 
+                        better looking and adding more features. At this point I added a selection of stickers, more customisation in the text,
+                         clearer guides for users. I also at this stage started to learn about monetization and the use of Google Admob to 
+                         add adverts to my app. I knew this would not make me substantial money, but I was intrigued as to how it worked and 
+                         the code involved in doing this, so I added them. 
+                    </p>
+                </div>
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+            </div>
+
+            <div class="feature-wrapper">
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+                <div class="feature">
+                    <h3>The Publishing</h3>
+                    <p>It had now been 16 months of hard work to get to this stage and the app 
+                    </p>
+                </div>
+                <img src="images/test.png" alt="Quick-E-Card icon" class="img-standard">
+            </div>
+
+            <h2 class="section-heading" style="margin-top: 4rem;">FAQ</h2>
+
+            <div class="faq-item">
+                <h3>How much does it cost?</h3>
+                <p>The app includes ads prior to your video being created in the free version.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can anyone receive it?</h3>
+                <p>Yes — sent as a video. Recipients don't need the app. Share anywhere.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Device requirements?</h3>
+                <p>Recommended: 6GB RAM. May work on 4GB devices but not guaranteed.</p>
+            </div>
         </div>
     </div>
 
     <footer>
-        <p>© 2026 Quick-E-Card | <a href="quick-e-card-privacy.html">Privacy Policy</a></p>
+        <p>© 2026 MythCardMagic | <a href="quick-e-card-privacy.html">Privacy Policy</a></p>
     </footer>
 </body>
 </html>

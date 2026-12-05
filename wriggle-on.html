@@ -3,152 +3,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wriggle On - Mythcardmagic</title>
+    <title>Wriggle On - MythCardMagic</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* ——— Base Variables ——— */
+        :root {
+            --bg: #0a192f;
+            --bg-light: #112240;
+            --text: #ccd6f6;
+            --text-muted: #8892b0;
+            --accent: #64ffda;
+            --border: #233554;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Roboto', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
             line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
         }
-        header {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1a73e8;
+
+        a {
             text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
         }
-        .nav-links {
-            display: flex;
-            gap: 2rem;
+
+        ul {
             list-style: none;
         }
-        .nav-links a {
-            text-decoration: none;
-            color: #5f6368;
-            transition: color 0.3s;
+
+        /* ——— Sidebar ——— */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 260px;
+            background: var(--bg-light);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
         }
-        .nav-links a:hover, .nav-links a.active {
-            color: #1a73e8;
+
+        .sidebar-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 3rem;
         }
+
+        .sidebar-nav ul {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            transition: color 0.2s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            color: var(--accent);
+        }
+
+        /* ——— Main Content ——— */
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        /* ——— Hero ——— */
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            padding: 6rem 2rem 4rem;
             text-align: center;
-            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
         }
-        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
-        .hero p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem; opacity: 0.95; }
-        .cta-buttons {
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
         }
+
         .btn {
-            padding: 0.8rem 2rem;
+            display: inline-block;
+            padding: 0.85rem 1.8rem;
             border-radius: 4px;
-            text-decoration: none;
+            font-size: 0.95rem;
             font-weight: 500;
-            transition: all 0.3s;
+            transition: all 0.2s;
         }
-        .btn-primary { background: white; color: #667eea; }
-        .btn-primary:hover { background: #f8f9fa; transform: translateY(-2px); }
-        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
-        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+        .btn-primary {
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: rgba(100, 255, 218, 0.1);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--text-muted);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text);
+        }
+
+        /* ——— Content ——— */
         .container {
-            max-width: 1000px;
-            margin: 3rem auto;
+            max-width: 800px;
+            margin: 0 auto 6rem;
             padding: 0 2rem;
         }
-        .content-block {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+
+        .section-heading {
+            font-size: 1.4rem;
             margin-bottom: 2rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
         }
-        .content-block h2 { color: #202124; margin-bottom: 1rem; }
-        .content-block p { color: #5f6368; margin-bottom: 1rem; line-height: 1.8; }
-        .content-block ul { margin: 0 0 1rem 1.5rem; }
-        .content-block li { color: #5f6368; margin-bottom: 0.5rem; line-height: 1.8; }
+
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            margin-left: 1.5rem;
+        }
+
+        .content-block {
+            background: var(--bg-light);
+            padding: 1.8rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .content-block:hover {
+            border-color: var(--border);
+        }
+
+        .content-block h3 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .content-block p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .content-block ul {
+            margin-left: 1.5rem;
+        }
+
+        .content-block li {
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .content-block li::before {
+            content: '▹';
+            position: absolute;
+            left: -1.2rem;
+            color: var(--accent);
+        }
+
+        .content-block a {
+            color: var(--accent);
+        }
+
+        .content-block a:hover {
+            text-decoration: underline;
+        }
+
+        /* ——— Footer ——— */
         footer {
-            background-color: #202124;
-            color: #9aa0a6;
-            text-align: center;
+            border-top: 1px solid var(--border);
             padding: 2rem;
-            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-left: 260px;
         }
-        footer a { color: #8ab4f8; text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
+
+        footer a {
+            color: var(--accent);
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ——— Responsive ——— */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .nav-links { gap: 1rem; }
+            .sidebar {
+                position: static;
+                width: 100%;
+                bottom: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            footer {
+                margin-left: 0;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html" class="logo">Mythcardmagic</a>
-            <ul class="nav-links">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="index.html" class="sidebar-logo">MythCardMagic</a>
+        <nav class="sidebar-nav">
+            <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="quick-e-card.html">Quick-E-Card</a></li>
                 <li><a href="wriggle-on.html" class="active">Wriggle On</a></li>
+                <li><a href="wriggle-on-privacy.html">Privacy Policy</a></li>
+                <li><a href="wriggle-on.html">Download soon</a></li>
             </ul>
         </nav>
-    </header>
+    </div>
 
-    <section class="hero">
-        <h1>Wriggle On</h1>
-        <p>Fun, simple activities to keep little ones engaged</p>
-        <div class="cta-buttons">
-            <a href="#" class="btn btn-primary">Download on Google Play</a>
-            <a href="wriggle-on-privacy.html" class="btn btn-secondary">Privacy Policy</a>
-        </div>
-    </section>
+    <!-- Main Page Content -->
+    <div class="main-content">
+        <section class="hero">
+            <h1>Wriggle On</h1>
+            <p>A fun game where you play as a Caterpillar, trying to avoid a bird</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Coming Soon</a>
+                <a href="wriggle-on-privacy.html" class="btn btn-secondary">Privacy Policy</a>
+            </div>
+        </section>
 
-    <div class="container">
-        <div class="content-block">
-            <h2>About Wriggle On</h2>
-            <p>A lighthearted, interactive app designed to keep young minds busy with colourful, simple games and activities — perfect on the go.</p>
-        </div>
+        <div class="container">
+            <h2 class="section-heading">About Wriggle On</h2>
+            <div class="content-block">
+                <p>A fun game where you play as a Caterpillar, trying to avoid a bird. Simple, charming, and perfect for a quick play session anytime — no internet connection required.</p>
+            </div>
 
-        <div class="content-block">
-            <h2>Features</h2>
-            <ul>
-                <li>Child-friendly interface — easy to use alone</li>
-                <li>Bright, colourful visuals and animations</li>
-                <li>No adverts during play</li>
-                <li>No in-app purchases — completely free</li>
-                <li>Works offline — no internet needed</li>
-            </ul>
-        </div>
+            <h2 class="section-heading">Features</h2>
+            <div class="content-block">
+                <ul>
+                    <li>Simple, one-tap controls — easy for all ages</li>
+                    <li>Charming hand-drawn visuals and animations</li>
+                    <li>No adverts during play</li>
+                    <li>No in-app purchases — completely free</li>
+                    <li>Works offline — no internet needed</li>
+                </ul>
+            </div>
 
-        <div class="content-block">
-            <h2>For Parents</h2>
-            <p>Your child's privacy matters. Wriggle On does not collect personal information, does not track location, and does not share data with third parties beyond app delivery services.</p>
-            <p><a href="wriggle-on-privacy.html" style="color:#1a73e8;">Read our Privacy Policy →</a></p>
+            <h2 class="section-heading">For Parents</h2>
+            <div class="content-block">
+                <p>Your child's privacy matters. Wriggle On does not collect personal information, does not track location, and does not share data with third parties beyond app delivery services.</p>
+                <p><a href="wriggle-on-privacy.html">Read our Privacy Policy →</a></p>
+            </div>
         </div>
     </div>
 
     <footer>
-        <p>© 2026 Wriggle On | <a href="wriggle-on-privacy.html">Privacy Policy</a></p>
+        <p>© 2026 MythCardMagic | <a href="wriggle-on-privacy.html">Privacy Policy</a></p>
     </footer>
 </body>
 </html>

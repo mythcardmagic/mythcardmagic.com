@@ -3,142 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mythcardmagic</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Roboto', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-        }
-        header {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1a73e8;
-            text-decoration: none;
-        }
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-        .nav-links a {
-            text-decoration: none;
-            color: #5f6368;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover, .nav-links a.active {
-            color: #1a73e8;
-        }
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            padding: 5rem 2rem;
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
-        .hero p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 3rem; opacity: 0.95; }
-        .container {
-            max-width: 1000px;
-            margin: 3rem auto;
-            padding: 0 2rem;
-        }
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .card {
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-        .card:hover { transform: translateY(-5px); }
-        .card h2 { color: #202124; margin-bottom: 1rem; font-size: 1.4rem; }
-        .card p { color: #5f6368; margin-bottom: 1.5rem; }
-        .btn {
-            display: inline-block;
-            padding: 0.7rem 1.5rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        .btn-primary { background: #1a73e8; color: white; }
-        .btn-primary:hover { background: #1557b0; }
-        footer {
-            background-color: #202124;
-            color: #9aa0a6;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-        }
-        footer a { color: #8ab4f8; text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .nav-links { gap: 1rem; }
-        }
-    </style>
+    <title>MythCardMagic — SharePoint • Google Workspace • Apps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html" class="logo">Mythcardmagic</a>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="quick-e-card.html">Quick-E-Card</a></li>
-                <li><a href="wriggle-on.html">Wriggle On</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <a href="#" class="logo">MythCardMagic</a>
+            
+            <nav class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#apps" class="nav-link">Apps</a>
+                <a href="quick-e-card.html" class="nav-link">Quick-E-Card</a>
+                <a href="wriggle-on.html" class="nav-link">Wriggle On</a>
+                <a href="#projects" class="nav-link">Other Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="download.html" class="nav-link">Download</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
 
-    <section class="hero">
-        <h1>Mythcardmagic</h1>
-        <p>Coming soon — Magic, Apps & more</p>
-    </section>
-
-    <div class="container">
-        <div class="card-grid">
-            <div class="card">
-                <h2>Quick-E-Card</h2>
-                <p>Create and share personalised video cards in seconds</p>
-                <a href="quick-e-card.html" class="btn btn-primary">Visit App Page</a>
-            </div>
-            <div class="card">
-                <h2>Wriggle On</h2>
-                <p>Fun, simple activities for little ones</p>
-                <a href="wriggle-on.html" class="btn btn-primary">Visit App Page</a>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/matthewsmith7544" target="_blank" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="mailto:mythcardmagic@gmail.com.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
             </div>
         </div>
-    </div>
+    </aside>
 
-    <footer>
-        <p>© 2026 Mythcardmagic. All rights reserved.</p>
-    </footer>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero / About Section -->
+        <section id="about" class="section">
+            <h1 class="hero-title"><span class="accent">Mythcardmagic</span></h1>
+            <h2 class="hero-subtitle">Business and lifestyle administration solutions & app creator</h2>
+            <p class="hero-lead">
+                I'm an independent developer and consultant based in Hampshire, specialising in 
+                <strong>SharePoint, Microsoft 365, Google Workspace</strong>, custom <strong>administration solutions</strong> and
+                <strong>Flutter applications</strong>. I create tools that are intuitive, 
+                beautiful, and built for real people.
+            </p>
+        </section>
+
+        <!-- Apps Section -->
+        <section id="apps" class="section">
+            <h2 class="section-heading">MythCardMagic Apps</h2>
+            
+            <!-- Quick-E-Card Card -->
+            <div class="project-card">
+                <h3>
+                    <img src="images/QEC_icon.png" alt="Quick-E-Card icon" class="card-icon">
+                    Quick-E-Card
+                    <span style="font-size: 0.8em; color: var(--text-muted);"> — Available on Google Play
+                        <!-- ✅ ONLY Play Store icon links to Play Store -->
+                        <a href="https://play.google.com/store/apps/details?id=com.mythcardmagic.quickecard" target="_blank" style="text-decoration: none;">
+                            <img src="images/googleplay.png" alt="Get it on Google Play" class="icon-play" style="cursor: pointer;">
+                        </a>
+                    </span>
+                </h3>
+                
+                <p>Create stunning animated greeting cards, video postcards, and digital invitations! The ultimate greeting card maker app for birthdays, holidays, weddings, and every special occasion. Design custom cards with beautiful animations, add your personal message, and share as videos instantly.</p>
+                
+                <img src="images/QEC_AD1.webp" alt="Quick-E-Card screenshot" class="app-picture">
+                <img src="images/QEC_AD2.webp" alt="Quick-E-Card screenshot" class="app-picture">
+                <img src="images/QEC_AD3.webp" alt="Quick-E-Card screenshot" class="app-picture">
+                <img src="images/QEC_AD4.webp" alt="Quick-E-Card screenshot" class="app-picture">
+                
+                <div class="project-tags">
+                    <!-- ✅ ONLY Learn More links to quick-e-card.html -->
+                    <a href="quick-e-card.html" style="color: var(--accent); text-decoration: none;">Learn more ></a>
+                </div>
+            </div>
+
+            <!-- Wriggle On Card -->
+            <div class="project-card">
+                <h3>
+                    <img src="images/WO_icon.png" alt="Wriggle On icon" class="card-icon">
+                    Wriggle On
+                    <span style="font-size: 0.8em; color: var(--text-muted);"> — Coming Soon</span>
+                </h3>
+                <p>A fun game where you play as a Caterpillar, trying to avoid a bird.</p>
+                <img src="images/wriggle_on1.jpg" alt="Wriggle On screenshot" class="app-picture">
+                <img src="images/wriggle_on2.jpg" alt="Wriggle On screenshot" class="app-picture">
+                <img src="images/wriggle_on3.jpg" alt="Wriggle On screenshot" class="app-picture">
+                <img src="images/wriggle_on4.jpg" alt="Wriggle On screenshot" class="app-picture">
+                <div class="project-tags">
+                    <a href="wriggle-on.html" style="color: var(--accent); text-decoration: none;">Learn more ></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <h2 class="section-heading">SharePoint & Google Workspace Projects</h2>
+            
+            <div class="project-card">
+                <h3>SharePoint Online — Business Intranet</h3>
+                <p>Designed and built several SharePoint intranet sites replacing legacy, poorly organised sites. 
+                    Implemented structured document libraries, metadata navigation, and custom permissions. Developed 
+                    and delivered comprehensive user training to maximise engagement with the new platform and 
+                    encourage a seamless shift away from previous working methods.</p>
+                <p>The site was created in approximately 30 minutes and serves as a central hub for all key navigation links. 
+                    Previously, essential links were distributed via email — whenever they were updated, multiple follow-up messages were required to ensure everyone had the correct version. By centralising all key links in one location, I could manage updates from a single source, 
+                    significantly streamlining communication and reducing repetitive administrative work</p>
+                <img src="images/sharepoint1.png" alt="SharePoint Intranet" class="site-picture">
+                <img src="images/sharepoint2.png" alt="SharePoint Intranet" class="site-picture">
+                <div class="project-tags">
+                    <a href="sharepoint.html" style="color: var(--accent); text-decoration: none;">Learn more ></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Squared Away - Personal family administration solution</h3>
+                <p>Squared Away provides a centralised dashboard built on Google Sites. This administration system is created in Google Sites and utilises Google Sheets, Forms, Calendar, and Drive folders in one place. Eliminated the need for multiple subscription tools.</p>
+                <img src="images/Squared_away_screenshot.png" alt="Dashboard preview" class="site-picture">
+                <div class="project-tags">
+                    <a href="squared-away.html" style="color: var(--accent); text-decoration: none;">Learn more ></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <h2 class="section-heading">Experience</h2>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Independent Consultant & Developer</h3>
+                    <span class="experience-meta">2023 — Present</span>
+                </div>
+                <p class="experience-role">MythCardMagic • Hampshire, UK</p>
+                <ul class="experience-desc">
+                    <li>Designing and building SharePoint Online intranets and document management systems</li>
+                    <li>Creating Google Sites portals and integrating Google Workspace tools for teams</li>
+                    <li>Developing and publishing Flutter apps to Google Play</li>
+                    <li>Providing training and ongoing support to users</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Leaving RAF and building IT portfolio</h3>
+                    <span class="experience-meta">2023 — Present</span>
+                </div>
+                <p class="experience-role">Royal Air Force Regiment</p>
+                <ul class="experience-desc">
+                    <li>20+ years in the Royal Air Force Regiment</li>
+                    <li>2019–2023 — RAF Odiham Force Protection</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>RAF Operator and Senior Instructor</h3>
+                    <span class="experience-meta">2003 — 2023</span>
+                </div>
+                <p class="experience-role">Royal Air Force Regiment</p>
+                <ul class="experience-desc">
+                    <li>20+ years in the Royal Air Force Regiment</li>
+                    <li>2019–2023 — RAF Odiham Force Protection</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-heading">Get In Touch</h2>
+            <p>Whether you have a SharePoint site to build, a Google Workspace setup to design, or just want to say hello — I'd love to hear from you.</p>
+            <a href="mailto:mythcardmagic@gmail.com" class="btn btn-primary">📧 mythcardmagic@gmail.com</a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Designed & Built by MythCardMagic © 2026</p>
+        </footer>
+    </main>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({ top: targetElement.offsetTop - 40, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
