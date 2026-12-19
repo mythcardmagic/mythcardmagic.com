@@ -27,6 +27,10 @@
 
         body {
             background: var(--bg);
+            background-image: url("images/background_paywall.png");
+            background-size: auto; /* ❗ NOT stretched */
+            background-position: center top;
+            background-repeat: no-repeat;
             color: var(--text);
             font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
             line-height: 1.6;
@@ -85,6 +89,9 @@
         .main-content {
             margin-left: 260px;
             min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         /* ——— Hero ——— */
@@ -336,23 +343,15 @@
     
     <!-- Main Page Content -->
 <div class="main-content">
-    <section class="hero" style="padding: 3rem 2rem 1.5rem;">
-        <h1 style="margin-bottom: 0.5rem;">
-            <img src="images/QEC_icon.png" alt="Quick-E-Card icon" class="img-page-icon" style="vertical-align: middle; margin-right: 0.5rem;">
-            <br>
-            Quick-E-Card
-        </h1>
-    </section>
-
-    <!-- Download Section -->
-<div style="text-align: center; max-width: 400px; margin: 0 auto 2rem;">
+    <!-- Download Section ONLY — hero/icon/heading REMOVED -->
+<div style="text-align: center; max-width: 400px;">
     <p style="color: var(--text-muted); margin-bottom: 1rem;">Select your operating system.</p>
-    <p style="font-size: 1.1rem; color: var(--text);"><h3>Android</h3></p>
+    <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 0.8rem;">Android</h3>
     <a href="https://play.google.com/store/apps/details?id=com.mythcardmagic.quickecard" target="_blank" style="display: inline-block; margin-bottom: 0.8rem; text-decoration: none;">
         <img src="images/play store icon.png" alt="Get it on Google Play" class="img-page-icon-large" style="cursor: pointer;">
     </a>
     <br>
-    <p style="font-size: 1.1rem; color: var(--text);"><h3>Apple</h3></p>
+    <h3 style="font-size: 1.1rem; color: var(--text); margin-bottom: 0.8rem;">Apple</h3>
     <a href="#" target="_blank" style="display: inline-block; text-decoration: none;">
         <img src="images/app store icon.png" alt="Download on the App Store" class="img-page-icon-large" style="cursor: pointer;">
     </a>
