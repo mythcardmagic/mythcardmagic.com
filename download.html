@@ -26,15 +26,16 @@
         }
 
         body {
-            background: var(--bg);
-            background-image: url("images/background_paywall.png");
-            background-size: auto; /* ❗ NOT stretched */
-            background-position: center top;
-            background-repeat: no-repeat;
-            color: var(--text);
-            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
-            line-height: 1.6;
+        background: var(--bg);
+        background-image: url("images/background_paywall.png");
+        background-size: contain; /* ✅ This shrinks it to fit the screen, no stretching! */
+        background-position: center top;
+        background-repeat: no-repeat;
+        color: var(--text);
+        font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+        line-height: 1.6;
         }
+
 
         a {
             text-decoration: none;
